@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électromécanique – outils 3D</title>
+<meta name="description" content="Simulateurs 3D pour les étudiants en électromécanique de systèmes automatisés : montages de tuyaux et raccords, cintrage de conduits EMT.">
+<meta name="theme-color" content="#1f2327">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+  :root {
+    --fond: #eef0f2;
+    --encre: #1f2327;
+    --doux: #5b636b;
+    --carte: #ffffff;
+    --ligne: #d6dade;
+    --cuivre: #c8805a;
+    --acier: #8e98a2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16191c; --encre: #e9ecef; --doux: #a3abb3; --carte: #1f2327; --ligne: #333a40; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fond); color: var(--encre);
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  header {
+    background: #1f2327; color: #fff;
+    padding: 2.5rem 1.25rem 3.25rem;
+    border-bottom: 6px solid var(--cuivre);
+  }
+  .bloc { max-width: 960px; margin: 0 auto; }
+  .surtitre {
+    margin: 0 0 .5rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+    color: #e9a77a; font-weight: 600;
+  }
+  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; }
+  header p.intro { margin: .9rem 0 0; color: #c9ced3; max-width: 38rem; line-height: 1.5; }
+  main { flex: 1; padding: 0 1.25rem 3rem; }
+  .apps {
+    display: grid; gap: 1.25rem; margin-top: -1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  a.app {
+    display: flex; flex-direction: column; gap: 1rem;
+    background: var(--carte); color: inherit; text-decoration: none;
+    border: 1px solid var(--ligne); border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  a.app:hover, a.app:focus-visible {
+    transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.14);
+    border-color: var(--cuivre); outline: none;
+  }
+  .tete { display: flex; align-items: center; gap: 1rem; }
+  .tete img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  .tete h2 { margin: 0; font-size: 1.35rem; }
+  .tete .cours { margin: .2rem 0 0; font-size: .85rem; color: var(--doux); }
+  a.app p { margin: 0; line-height: 1.5; color: var(--doux); }
+  ul.points { margin: 0; padding-left: 1.1rem; line-height: 1.6; font-size: .95rem; }
+  .ouvrir {
+    margin-top: auto; align-self: flex-start;
+    background: #1f2327; color: #fff; font-weight: 600;
+    padding: .6rem 1.1rem; border-radius: 999px; font-size: .95rem;
+  }
+  @media (prefers-color-scheme: dark) { .ouvrir { background: var(--cuivre); color: #1f2327; } }
+  a.app:hover .ouvrir { background: var(--cuivre); color: #1f2327; }
+  section.aide {
+    margin-top: 2.5rem; padding: 1.25rem 1.5rem;
+    border: 1px dashed var(--ligne); border-radius: 12px; line-height: 1.55;
+  }
+  section.aide h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  section.aide p { margin: .35rem 0; color: var(--doux); font-size: .95rem; }
+  footer { text-align: center; padding: 1.25rem; font-size: .85rem; color: var(--doux); }
+</style>
+</head>
+<body>
+<header>
+  <div class="bloc">
+    <p class="surtitre">Électromécanique de systèmes automatisés</p>
+    <h1>Outils 3D pour l'atelier</h1>
+    <p class="intro">Des simulateurs pour pratiquer les montages de tuyauterie et le cintrage de conduits avant de passer à l'atelier. Ils fonctionnent dans le navigateur, sur ordinateur comme sur téléphone.</p>
+  </div>
+</header>
+
+<main>
+  <div class="bloc">
+    <div class="apps">
+      <a class="app" href="conduits3d/">
+        <div class="tete">
+          <img src="conduits3d/icons/icone.svg" alt="">
+          <div>
+            <h2>Conduits 3D</h2>
+            <p class="cours">Tuyaux, tubes et raccords</p>
+          </div>
+        </div>
+        <p>Monte des circuits en 3D avec de vraies pièces, puis mesure-les.</p>
+        <ul class="points">
+          <li>Acier NPT (fonte noire), cuivre à souder</li>
+          <li>Raccords de tube SAE 45°, inverted flare, compression</li>
+          <li>Mesures, boucles fermées et longueur de coupe</li>
+          <li>Mode Cintrage : cintreuse de tube 3D intégrée</li>
+        </ul>
+        <span class="ouvrir">Ouvrir Conduits 3D →</span>
+      </a>
+
+      <a class="app" href="emt3d/">
+        <div class="tete">
+          <img src="emt3d/icons/icone.svg" alt="">
+          <div>
+            <h2>EMT 3D</h2>
+            <p class="cours">Cintrage de conduits électriques</p>
+          </div>
+        </div>
+        <p>Cintre des conduits EMT avec une cintreuse à main, en 3D.</p>
+        <ul class="points">
+          <li>Marquage à partir du bout du conduit</li>
+          <li>Placement sur la cintreuse et cintrage à 45° ou 90°</li>
+          <li>Stubs, déports, saddles et dos à dos</li>
+          <li>Outil de mesure et annulation</li>
+        </ul>
+        <span class="ouvrir">Ouvrir EMT 3D →</span>
+      </a>
+    </div>
+
+    <section class="aide">
+      <h3>Installer une app sur ton téléphone ou ton ordinateur</h3>
+      <p><strong>Chrome ou Edge :</strong> ouvre l'app, puis clique l'icône « Installer » dans la barre d'adresse (ou menu ⋮ → Installer l'application).</p>
+      <p><strong>iPhone ou iPad (Safari) :</strong> ouvre l'app, puis Partager → « Sur l'écran d'accueil ».</p>
+      <p>Une fois ouverte une première fois, l'app fonctionne même sans Internet.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Cours d'électromécanique · outils pédagogiques</footer>
+</body>
+</html>

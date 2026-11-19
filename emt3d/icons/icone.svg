@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#b7c0c8"/><stop offset="1" stop-color="#7d8790"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#1f2327"/>
+  <!-- conduit EMT cintré à 90° (stub) -->
+  <path d="M110 120 V300 a100 100 0 0 0 100 100 H420" fill="none" stroke="url(#ga)" stroke-width="58"/>
+  <!-- marques au crayon -->
+  <g stroke="#e9a77a" stroke-width="8" stroke-linecap="round">
+    <line x1="340" y1="360" x2="340" y2="440"/>
+    <line x1="70" y1="190" x2="150" y2="190"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+name: Mettre à jour Conduits 3D depuis SamEpic3/conduits3d
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer ce dépôt
+        uses: actions/checkout@v4
+
+      - name: Récupérer la version de développement
+        run: git clone --depth 1 https://github.com/SamEpic3/conduits3d /tmp/source
+
+      - name: Copier l'app dans le dossier conduits3d/
+        run: |
+          mkdir -p conduits3d/icons
+          cp /tmp/source/index.html /tmp/source/cintreuse.html /tmp/source/sw.js /tmp/source/manifest.webmanifest conduits3d/
+          cp -r /tmp/source/icons/. conduits3d/icons/
+          # Les deux apps partagent le même site : le service worker de Conduits 3D
+          # ne doit effacer que ses propres caches (pas celui d'EMT 3D)
+          sed -i "s/keys.filter(k => k !== VERSION)/keys.filter(k => k.startsWith('conduits3d-') \&\& k !== VERSION)/" conduits3d/sw.js
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Déjà à jour." || (git commit -m "Mise à jour de Conduits 3D depuis SamEpic3/conduits3d" && git push)
