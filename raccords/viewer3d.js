@@ -24,6 +24,8 @@ controls.zoomSpeed = 1.1; controls.rotateSpeed = 0.9; controls.autoRotateSpeed =
 // Vue en coupe : enlève la moitié du raccord du côté de la caméra (le plan suit la vue).
 const plan = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
 let coupe = false;
+// Le plan est fixé au raccord : il est calculé quand on active la coupe (ou qu'on recentre la vue), puis ne bouge plus pendant la rotation.
+function majPlan() { plan.normal.copy(camera.position).sub(controls.target).normalize().negate(); plan.constant = -plan.normal.dot(controls.target); }
 
 // --- Barre d'outils posée sur la vue 3D ---
 let surBasculer2D = null;      // rappel : l'utilisateur veut la photo
@@ -40,7 +42,7 @@ barre.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
   const a = b.dataset.a;
   if (a === '2d') { surBasculer2D?.(); return; }
-  if (a === 'coupe') { coupe = !coupe; renderer.clippingPlanes = coupe ? [plan] : []; }
+  if (a === 'coupe') { coupe = !coupe; if (coupe) majPlan(); renderer.clippingPlanes = coupe ? [plan] : []; }
   if (a === 'tourne') controls.autoRotate = !controls.autoRotate;
   if (a === 'vue' && actuel) { cadrer(actuel); controls.autoRotate = true; }
   majBarre(); sale = true;
@@ -103,7 +105,7 @@ function cadrer(g, marge = 1.08) {
   const r = g.userData.r, dist = r / Math.sin(Math.min(v, h)) * marge;
   controls.target.set(0, 0, 0); camera.position.copy(DIR).multiplyScalar(dist);
   camera.near = dist / 50; camera.far = dist * 10; camera.updateProjectionMatrix();
-  controls.minDistance = dist * 0.4; controls.maxDistance = dist * 3; controls.update(); sale = true;
+  controls.minDistance = dist * 0.4; controls.maxDistance = dist * 3; controls.update(); if (coupe) majPlan(); sale = true;
 }
 function taille() {
   if (!boite) return;
@@ -122,7 +124,6 @@ function boucle() {
   if (!boite) { enMarche = false; return; }
   if (controls.update()) sale = true;
   if (sale) {
-    if (coupe) { plan.normal.copy(camera.position).sub(controls.target).normalize().negate(); plan.constant = -plan.normal.dot(controls.target); }
     renderer.render(scene, camera); sale = false;
   }
   requestAnimationFrame(boucle);
