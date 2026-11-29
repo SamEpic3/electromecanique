@@ -24,8 +24,12 @@ controls.zoomSpeed = 1.1; controls.rotateSpeed = 0.9; controls.autoRotateSpeed =
 // Vue en coupe : enlève la moitié du raccord du côté de la caméra (le plan suit la vue).
 const plan = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
 let coupe = false;
-// Le plan est fixé au raccord : il est calculé quand on active la coupe (ou qu'on recentre la vue), puis ne bouge plus pendant la rotation.
-function majPlan() { plan.normal.copy(camera.position).sub(controls.target).normalize().negate(); plan.constant = -plan.normal.dot(controls.target); }
+// Vue de coupe « catalogue » : plan fixe passant par l'axe du raccord (z = 0), on regarde la face coupée de face.
+function dirCoupe(g) {
+  const k = g.userData.k, d = [0.25, 0.25, 0.25]; d[k] = 1; d[(k + 1) % 3] = 0.3;
+  return new THREE.Vector3(...d).normalize();
+}
+function planCoupe(g) { const n = [0, 0, 0]; n[g.userData.k] = -1; plan.normal.set(...n); plan.constant = 0; }
 
 // --- Barre d'outils posée sur la vue 3D ---
 let surBasculer2D = null;      // rappel : l'utilisateur veut la photo
@@ -42,9 +46,9 @@ barre.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
   const a = b.dataset.a;
   if (a === '2d') { surBasculer2D?.(); return; }
-  if (a === 'coupe') { coupe = !coupe; if (coupe) majPlan(); renderer.clippingPlanes = coupe ? [plan] : []; }
+  if (a === 'coupe') { coupe = !coupe; renderer.clippingPlanes = coupe ? [plan] : []; if (actuel) cadrer(actuel); controls.autoRotate = !coupe; }
   if (a === 'tourne') controls.autoRotate = !controls.autoRotate;
-  if (a === 'vue' && actuel) { cadrer(actuel); controls.autoRotate = true; }
+  if (a === 'vue' && actuel) { cadrer(actuel); controls.autoRotate = !coupe; }
   majBarre(); sale = true;
 });
 function majBarre() {
@@ -92,6 +96,8 @@ function modele(s) {
     const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3());
     const g = new THREE.Group(); o.position.sub(c); g.add(o);
     g.userData.r = b.getBoundingSphere(new THREE.Sphere()).radius;
+    const t = b.getSize(new THREE.Vector3()).toArray();   // axe le plus mince = normale du plan de coupe (plan qui contient les axes du raccord)
+    g.userData.k = 2;   // convention du catalogue : pièces droites sur l’axe X, coudes et té dans le plan XY -> plan de coupe z = 0
     cache.set(k, g);
   }
   return cache.get(k);
@@ -103,9 +109,10 @@ let actuel = null, boite = null, enMarche = false, cleActuelle = null, sale = tr
 function cadrer(g, marge = 1.08) {
   const v = THREE.MathUtils.degToRad(camera.fov / 2), h = Math.atan(Math.tan(v) * camera.aspect);
   const r = g.userData.r, dist = r / Math.sin(Math.min(v, h)) * marge;
-  controls.target.set(0, 0, 0); camera.position.copy(DIR).multiplyScalar(dist);
+  controls.target.set(0, 0, 0); if (coupe && marge > 1) planCoupe(g);
+  camera.position.copy(coupe && marge > 1 ? dirCoupe(g) : DIR).multiplyScalar(dist);
   camera.near = dist / 50; camera.far = dist * 10; camera.updateProjectionMatrix();
-  controls.minDistance = dist * 0.4; controls.maxDistance = dist * 3; controls.update(); if (coupe) majPlan(); sale = true;
+  controls.minDistance = dist * 0.4; controls.maxDistance = dist * 3; controls.update(); sale = true;
 }
 function taille() {
   if (!boite) return;
@@ -143,7 +150,7 @@ export function attach(box, f, rappels = {}) {
   }
   if (k !== cleActuelle) {
     if (actuel) scene.remove(actuel);
-    actuel = modele(s); scene.add(actuel); cadrer(actuel); controls.autoRotate = true; cleActuelle = k;
+    actuel = modele(s); scene.add(actuel); cadrer(actuel); controls.autoRotate = !coupe; cleActuelle = k;
   }
   majBarre(); sale = true;
   if (!enMarche) { enMarche = true; requestAnimationFrame(boucle); }

@@ -1,3 +1,4 @@
+import {VERSION} from "./version.js";
 import {FITS,TUBES,NPTS,COMBOS,FORMES,CONNS,MEAS,VARIANTS,SIDES,EXOPTS,EXS,CATS,SANS_3D,
   quizForme,quizConn,sidesOf,fitById,pick} from "./data.js";
 
@@ -56,6 +57,7 @@ function pageMenu(){
     <nav class="menu">${items.map(([h,i,t,s,c])=>`<a href="#/${h}"><span class="ico" style="background:${c}">${i}</span><span><b>${t}</b><small>${s}</small></span><span class="arrow">›</span></a>`).join("")}</nav>
     ${standalone?"":installEv?`<div class="install">📲 Installe l'app sur ton téléphone : elle fonctionne même sans réseau.<br><button class="btn" id="inst">Installer</button></div>`
       :ios?`<div class="install">📲 Pour installer : bouton <b>Partager</b> (⬆︎) puis <b>Sur l'écran d'accueil</b>.</div>`:""}`);
+  app.firstElementChild.insertAdjacentHTML("beforeend",`<p class="ver">Version ${VERSION}</p>`);
   const b=$("#inst"); if(b)b.onclick=async()=>{installEv.prompt();await installEv.userChoice;installEv=null;route();};
 }
 

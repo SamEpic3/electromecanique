@@ -255,3 +255,5 @@ h1,h2,h3,p{margin:0}
 
 .quiz .qimgbox canvas.v3d{touch-action:pan-y}
 .imgbox canvas.v3d{backface-visibility:hidden;transform:translateZ(0)}
+
+.ver{margin-top:22px;text-align:center;color:var(--mut);opacity:.55;font-size:.72rem;letter-spacing:.04em}

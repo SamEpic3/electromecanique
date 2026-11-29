@@ -1,15 +1,19 @@
 # Génère sw.js avec la liste exacte des fichiers à garder hors ligne.
 import os,hashlib,json
+import datetime
 files=[]
 for r,d,fs in os.walk("."):
     for f in fs:
         p=os.path.join(r,f)[2:]
-        if p in("sw.js","build_sw.py") or p.startswith("."):continue
+        if p in("sw.js","build_sw.py","version.js") or p.startswith("."):continue
         files.append(p)
 files.sort()
 h=hashlib.sha1()
 for f in files: h.update(f.encode()); h.update(open(f,"rb").read())
 ver=h.hexdigest()[:10]
+label=datetime.date.today().strftime("%Y.%m.%d")+"-"+ver[:5]
+open("version.js","w").write(f'export const VERSION="{label}";\n')
+files.append("version.js"); files.sort()
 open("sw.js","w").write(f'''// Généré par build_sw.py — ne pas modifier à la main.
 const CACHE="raccords-{ver}";
 const FILES={json.dumps(["./"]+files,ensure_ascii=False)};
