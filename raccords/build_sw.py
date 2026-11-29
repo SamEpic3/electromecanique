@@ -13,7 +13,7 @@ ver=h.hexdigest()[:10]
 open("sw.js","w").write(f'''// Généré par build_sw.py — ne pas modifier à la main.
 const CACHE="raccords-{ver}";
 const FILES={json.dumps(["./"]+files,ensure_ascii=False)};
-self.addEventListener("install",e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));}});
+self.addEventListener("install",e=>{{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("raccords-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));}});
 self.addEventListener("message",e=>{{if(e.data==="skip")self.skipWaiting();}});
 self.addEventListener("fetch",e=>{{
