@@ -1,4 +1,5 @@
 import {VERSION} from "./version.js";
+import {I} from "./icons.js";
 import {FITS,TUBES,NPTS,COMBOS,FORMES,CONNS,MEAS,VARIANTS,SIDES,EXOPTS,EXS,CATS,SANS_3D,
   quizForme,quizConn,sidesOf,fitById,pick} from "./data.js";
 
@@ -29,13 +30,13 @@ async function mountFit(box,f){
     V.attach(box,f,{versPhoto:()=>setMode(false),toucher:()=>box.classList.add("touche")});
   } else V.detach();
 }
-const BOX=f=>`<div class="imgbox"><img alt="" src="${img(f)}"><span class="hint3d">Glisser = pivoter · pincer = zoomer</span><button class="btn3d" type="button">🧊 Voir en 3D</button></div>`;
+const BOX=f=>`<div class="imgbox"><img alt="" src="${img(f)}"><span class="hint3d">Glisser = pivoter · pincer = zoomer</span><button class="btn3d" type="button">${I("cube",18)} Voir en 3D</button></div>`;
 document.addEventListener("click",e=>{if(e.target.closest(".btn3d"))setMode(true);});
 
 /* ---------- barre du haut ---------- */
 function setTop(title,{back=true,mode=false,extra=""}={}){
-  top.innerHTML=(back?`<a class="back" href="#/" aria-label="Menu">‹ Menu</a>`:"")+`<h1>${title}</h1>`+extra+
-    (mode?`<button class="tbtn" id="modeb" aria-label="Basculer 2D/3D">${mode3D?"🖼 2D":"🧊 3D"}</button>`:"");
+  top.innerHTML=(back?`<a class="back" href="#/" aria-label="Menu">${I("left",20)} Menu</a>`:"")+`<h1>${title}</h1>`+extra+
+    (mode?`<button class="tbtn" id="modeb" aria-label="Basculer 2D/3D">${mode3D?I("image",19)+" 2D":I("cube",19)+" 3D"}</button>`:"");
   if(mode)$("#modeb").onclick=()=>setMode(!mode3D);
 }
 const view=(html,cls="")=>{app.innerHTML=`<div class="page view ${cls}">${html}</div>`;scrollTo(0,0);};
@@ -46,17 +47,17 @@ let installEv=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;if(location.hash.replace("#","")in{"":1,"/":1})route();});
 function pageMenu(){
   setTop("Raccords",{back:false});
-  const items=[["criteres","📋","Critères d'identification","Les 4 éléments d'un nom de raccord","#f2a54133"],
-    ["lecture","📖","Exemple de lecture","Comment écrire la désignation, cas par cas","#4fb3d933"],
-    ["tubes","🔀","Adaptateurs tube × NPT","Quelle taille de tube va avec quel NPT?","#7bc96f33"],
-    ["galerie","🖼","Galerie des raccords","Les 22 raccords en 3D, avec leur identification","#e86a9233"],
-    ["quiz","🎯","Quiz","Identifie le raccord, trouve l'erreur","#ffd84d33"]];
+  const items=[["criteres","list","Critères d'identification","Les 4 éléments d'un nom de raccord","#f2a54133"],
+    ["lecture","book","Exemple de lecture","Comment écrire la désignation, cas par cas","#4fb3d933"],
+    ["tubes","swap","Adaptateurs tube × NPT","Quelle taille de tube va avec quel NPT?","#7bc96f33"],
+    ["galerie","gallery","Galerie des raccords","Les 22 raccords en 3D, avec leur identification","#e86a9233"],
+    ["quiz","target","Quiz","Identifie le raccord, trouve l'erreur","#ffd84d33"]];
   const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone, standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   view(`<div class="hero"><div class="kicker">Électromécanique · Conduits étanches</div><h2>Identification des raccords</h2>
     <p class="mut">Comment nommer un raccord pour que tout le monde reçoive la bonne pièce?</p>${FORMULA}</div>
-    <nav class="menu">${items.map(([h,i,t,s,c])=>`<a href="#/${h}"><span class="ico" style="background:${c}">${i}</span><span><b>${t}</b><small>${s}</small></span><span class="arrow">›</span></a>`).join("")}</nav>
-    ${standalone?"":installEv?`<div class="install">📲 Installe l'app sur ton téléphone : elle fonctionne même sans réseau.<br><button class="btn" id="inst">Installer</button></div>`
-      :ios?`<div class="install">📲 Pour installer : bouton <b>Partager</b> (⬆︎) puis <b>Sur l'écran d'accueil</b>.</div>`:""}`);
+    <nav class="menu">${items.map(([h,i,t,s,c])=>`<a href="#/${h}"><span class="ico" style="background:${c}">${I(i,26)}</span><span><b>${t}</b><small>${s}</small></span><span class="arrow">${I("right",22)}</span></a>`).join("")}</nav>
+    ${standalone?"":installEv?`<div class="install">${I("download",20)} Installe l'app sur ton téléphone : elle fonctionne même sans réseau.<br><button class="btn" id="inst">Installer</button></div>`
+      :ios?`<div class="install">${I("download",20)} Pour installer : bouton <b>Partager</b> ${I("share",16)} puis <b>Sur l'écran d'accueil</b>.</div>`:""}`);
   app.firstElementChild.insertAdjacentHTML("beforeend",`<p class="ver">Version ${VERSION}</p>`);
   const b=$("#inst"); if(b)b.onclick=async()=>{installEv.prompt();await installEv.userChoice;installEv=null;route();};
 }
@@ -89,7 +90,7 @@ function pageLecture(){
    <div class="legend"><span><i style="background:var(--c1)"></i>Forme</span><span><i style="background:var(--c2)"></i>Dimensions</span><span><i style="background:var(--c3)"></i>Connexion</span><span><i style="background:var(--c4)"></i>Mâle / femelle</span></div></div>
   <div class="rules">${R.map(([s,h,w])=>`<div class="rule${w?" warn":""}"><div class="sit">${s}</div><div class="how">${h}</div></div>`).join("")}</div>
   <p class="note">Les règles surlignées en orangé sont les oublis les plus fréquents.</p>
-  <p style="margin-top:16px"><a class="btn" href="#/galerie">Voir les raccords →</a></p>`);
+  <p style="margin-top:16px"><a class="btn" href="#/galerie">Voir les raccords ${I("arrow",18)}</a></p>`);
 }
 
 /* ---------- TUBE × NPT ---------- */
@@ -143,7 +144,7 @@ function pageRaccord(id){
   const i=FITS.findIndex(f=>f.id===id); if(i<0){location.hash="#/galerie";return;}
   const f=FITS[i], P=FITS[(i+FITS.length-1)%FITS.length], N=FITS[(i+1)%FITS.length];
   setTop(`Raccord ${i+1} / ${FITS.length}`,{extra:"",mode:true});
-  $(".back").href="#/galerie"; $(".back").textContent="‹ Galerie";
+  $(".back").href="#/galerie"; $(".back").innerHTML=I("left",20)+" Galerie";
   const dims=f.dims.map((d,k)=>esc(d)+(f.dimLab?` <small>(${esc(f.dimLab[k])})</small>`:"")).join(" × ");
   view(`<div class="detail">${BOX(f)}<div class="detail-info">
     <div class="crow r1"><span class="lab">Forme</span><span class="val">${esc(f.forme)}</span></div>
@@ -151,8 +152,8 @@ function pageRaccord(id){
     <div class="crow r3"><span class="lab">Connexion</span><span class="val">${esc(f.conn)}</span></div>
     <div class="crow r4"><span class="lab">Mâle / Femelle</span><span class="val">${esc(f.mf)}</span></div>
     <div class="full"><small>Identification complète</small>${esc(f.full(f.dims))}</div>
-    <p class="tip">💡 ${esc(f.note)}</p>
-    <div class="pager"><a class="btn alt" href="#/raccord/${P.id}">‹ Préc.</a><span>${i+1} / ${FITS.length}</span><a class="btn alt" href="#/raccord/${N.id}">Suiv. ›</a></div></div></div>`,"wide");
+    <p class="tip">${I("bulb",18)} ${esc(f.note)}</p>
+    <div class="pager"><a class="btn alt" href="#/raccord/${P.id}">${I("left",18)} Préc.</a><span>${i+1} / ${FITS.length}</span><a class="btn alt" href="#/raccord/${N.id}">Suiv. ${I("right",18)}</a></div></div></div>`,"wide");
   mountFit($(".imgbox"),f);
 }
 
@@ -169,9 +170,9 @@ function qStart(){
   qAns=qItems.map(()=>({})); qPos=0;
 }
 function pageQuiz(){
-  setTop("Quiz",{mode:true,extra:`<button class="tbtn warn" id="qreset" aria-label="Recommencer">↻</button>`});
+  setTop("Quiz",{mode:true,extra:`<button class="tbtn warn" id="qreset" aria-label="Recommencer">${I("reset",22)}</button>`});
   if(!qItems.length)qStart();
-  view(`<div class="quiz"><div class="imgbox qimgbox" id="qbox"><img alt="" src=""><span class="hint3d">Glisser = pivoter · pincer = zoomer</span><button class="btn3d" type="button">🧊 Voir en 3D</button></div>
+  view(`<div class="quiz"><div class="imgbox qimgbox" id="qbox"><img alt="" src=""><span class="hint3d">Glisser = pivoter · pincer = zoomer</span><button class="btn3d" type="button">${I("cube",18)} Voir en 3D</button></div>
    <div class="qmain"><div class="qprog"><i id="qp"></i></div><div class="qtitle" id="qtitle"></div>
     <div id="qfit"><div class="qblock"><div class="t" style="color:var(--c1)">Forme</div><div class="opts" id="qo1"></div></div>
      <div class="qblock"><div class="t" style="color:var(--c3)">Type de connexion</div><div class="opts" id="qo2"></div></div>
@@ -180,7 +181,7 @@ function pageQuiz(){
     <div id="qex"><div class="qblock"><div class="t">Désignation écrite par un élève :</div><div class="exbad" id="exbad"></div></div>
      <div class="qblock"><div class="t">Quelle est l'erreur?</div><div class="opts" id="qx"></div></div><div class="exfix" id="exfix"></div></div>
     <div class="qans" id="qans"></div></div>
-   <div class="qbar"><button class="btn alt" id="qprev">‹</button><div class="score" id="qscore"></div><button class="btn" id="qnext">Suivant ›</button></div></div>`,"wide");
+   <div class="qbar"><button class="btn alt" id="qprev" aria-label="Précédent">${I("left",22)}</button><div class="score" id="qscore"></div><button class="btn" id="qnext">Suivant ${I("right",18)}</button></div></div>`,"wide");
   $("#qnext").onclick=()=>{if(qPos+1>=qItems.length){showEnd();return;}qPos++;qShow();};
   $("#qprev").onclick=()=>{if(qPos>0){qPos--;qShow();}};
   $("#qreset").onclick=()=>{if(confirm("Recommencer le quiz?")){qStart();pageQuiz();}};
@@ -200,7 +201,7 @@ function checkDone(fresh){
   const a=qAns[qPos]; const ready=Object.keys(a).length>=qNeed; $("#qnext").classList.toggle("ready",ready);
   if(!ready)return;
   if(qCur.k==="ex"){$("#exfix").classList.add("on");showCorrection(EXS[qCur.i],fresh);}
-  else{const f=curFit();$("#qans").innerHTML="✔ "+esc(f.full(f.dims));}
+  else{const f=curFit();$("#qans").innerHTML=I("check",18)+" "+esc(f.full(f.dims));}
   if(fresh&&Object.values(a).every(v=>v.o===v.good))confetti();
 }
 function diffWords(a,b){
@@ -215,7 +216,7 @@ function diffWords(a,b){
 function showCorrection(x,fresh){
   const f=curFit(),box=$("#exbad"),bad=x.bad?x.bad(f.dims):f.full(f.dims);
   box.classList.toggle("anim",!!fresh);
-  if(!x.bad){box.innerHTML=esc(bad)+`<span class="stamp">✔ CORRECT</span>`;return;}
+  if(!x.bad){box.innerHTML=esc(bad)+`<span class="stamp">${I("check",16)} CORRECT</span>`;return;}
   let k=0;box.innerHTML=diffWords(bad,f.full(f.dims)).map(([op,w])=>{
     if(op==="=")return esc(w);const d=(0.15+0.18*(k++))+"s";
     return `<span class="${op==="-"?"del":"ins"}" style="--d:${d}">${esc(w)}</span>`;}).join(" ");
@@ -224,7 +225,7 @@ function showEx(x){
   const f=curFit(); qNeed=1;
   $("#exbad").textContent=x.bad?x.bad(f.dims):f.full(f.dims); $("#exbad").classList.remove("anim");
   const fx=$("#exfix"); fx.classList.remove("on");
-  fx.innerHTML=`Bonne désignation : <span class="good">${esc(f.full(f.dims))}</span><div class="why">💡 ${esc(x.why)}</div>`;
+  fx.innerHTML=`Bonne désignation : <span class="good">${esc(f.full(f.dims))}</span><div class="why">${I("bulb",18)} ${esc(x.why)}</div>`;
   fill("qx",Object.values(EXOPTS),EXOPTS[x.ans]);
 }
 function showFit(f){
@@ -263,13 +264,13 @@ function fill(id,list,good){
 function showEnd(){
   scoreTxt();const ov=$("#endov");ov.classList.add("on");
   const pct=qTotal?Math.round(qGood/qTotal*100):0,el=$("#endscore");
-  $("#endpct").textContent="";$("#endmsg").textContent="";
+  $("#endpct").textContent="";$("#endmsg").innerHTML="";
   const t0=performance.now(),dur=1400;
   (function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
     el.textContent=`${Math.round(qGood*e)} / ${qTotal}`;
     if(p<1)requestAnimationFrame(step);else{
       $("#endpct").textContent=`${pct} % de bonnes réponses`;
-      $("#endmsg").textContent=pct>=90?"🏆 Expert des raccords!":pct>=75?"👏 Très bien!":pct>=50?"👍 Pas mal, révise les pièges!":"🔧 On recommence?";
+      $("#endmsg").innerHTML=pct>=90?I("trophy",30)+" Expert des raccords!":pct>=75?I("star",30)+" Très bien!":pct>=50?I("thumb",30)+" Pas mal, révise les pièges!":I("wrench",30)+" On recommence?";
       if(pct>=75){confetti(220);setTimeout(()=>confetti(160),500);}}})(t0);
 }
 $("#endagain").onclick=()=>{$("#endov").classList.remove("on");qStart();if(location.hash==="#/quiz")pageQuiz();else location.hash="#/quiz";};
@@ -315,3 +316,8 @@ if("serviceWorker" in navigator){
   }).catch(()=>{}));
   let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload();});
 }
+
+/* ---------- pas de zoom de la page (le zoom du modèle 3D reste actif) ---------- */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1&&!e.target.closest("canvas.v3d"))e.preventDefault();},{passive:false});
+addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});

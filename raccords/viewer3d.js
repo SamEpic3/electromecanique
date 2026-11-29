@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+import { I } from './icons.js';
 import { CATALOGUE } from 'app/catalogue.js';
 import { RACCORDS_NPT } from 'app/donnees/npt.js';
 
@@ -37,10 +38,10 @@ let surToucher = null;         // rappel : première interaction (cache l'astuce
 const barre = document.createElement('div');
 barre.className = 'v3d-outils';
 barre.innerHTML =
-  '<button data-a="coupe" title="Vue en coupe">✂ Coupe</button>' +
-  '<button data-a="tourne" title="Rotation automatique">⟳ Auto</button>' +
-  '<button data-a="vue" title="Revenir à la vue de départ">⌂</button>' +
-  '<button data-a="2d" title="Voir la photo">🖼 2D</button>';
+  '<button data-a="coupe" title="Vue en coupe">' + I('scissors', 17) + ' Coupe</button>' +
+  '<button data-a="tourne" title="Rotation automatique">' + I('rotate', 17) + ' Auto</button>' +
+  '<button data-a="vue" title="Revenir à la vue de départ" aria-label="Vue de départ">' + I('home', 18) + '</button>' +
+  '<button data-a="2d" title="Voir la photo">' + I('image', 17) + ' 2D</button>';
 barre.addEventListener('pointerdown', e => e.stopPropagation());
 barre.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; e.stopPropagation();

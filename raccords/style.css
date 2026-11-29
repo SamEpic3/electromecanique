@@ -257,3 +257,13 @@ h1,h2,h3,p{margin:0}
 .imgbox canvas.v3d{backface-visibility:hidden;transform:translateZ(0)}
 
 .ver{margin-top:22px;text-align:center;color:var(--mut);opacity:.55;font-size:.72rem;letter-spacing:.04em}
+
+.ic{flex:none;vertical-align:-.2em}
+.v3d-outils button,.btn,.tbtn,.top .back{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.menu .ico{color:var(--txt)} .tip,.exfix .why{display:flex;gap:8px;align-items:flex-start} .tip .ic,.exfix .why .ic{margin-top:.12em;color:var(--c1)}
+.qans{display:flex;gap:6px;align-items:center;color:var(--c3)}
+.endbox .msg{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--c1)}
+.exbad .stamp .ic{vertical-align:-.15em}
+body{touch-action:manipulation} html{touch-action:pan-x pan-y}
+.imgbox canvas.v3d{touch-action:none}.quiz .qimgbox canvas.v3d{touch-action:pan-y}
+.imgbox.can3d:not(.has3d):not(.charge) .btn3d{display:inline-flex;align-items:center;gap:5px}
