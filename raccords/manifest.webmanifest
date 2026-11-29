@@ -1,0 +1,17 @@
+{
+  "name": "Raccords – révision",
+  "short_name": "Raccords",
+  "description": "Révision de l'identification des raccords : critères, exemples, combinaisons tube × NPT, galerie 3D et quiz.",
+  "lang": "fr-CA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1720",
+  "theme_color": "#0f1720",
+  "icons": [
+    {"src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
