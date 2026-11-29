@@ -158,7 +158,7 @@ h1,h2,h3,p{margin:0}
 .imgbox.can3d:not(.has3d):not(.charge) .btn3d{display:block}
 
 /* ---------- fiche d'un raccord ---------- */
-.detail .imgbox{height:min(46dvh,400px)}
+.detail .imgbox{height:min(46svh,400px)}
 .crow{display:flex;gap:10px;align-items:baseline;padding:10px 12px;background:var(--panel);border-left:6px solid;border-radius:12px;margin-bottom:8px}
 .crow .lab{flex:0 0 6.4em;font-weight:800;font-size:.92rem}
 .crow .val{font-weight:600}
@@ -176,7 +176,7 @@ h1,h2,h3,p{margin:0}
 .detail-info{margin-top:14px}
 
 /* ---------- quiz ---------- */
-.quiz .qimgbox{height:clamp(150px,25dvh,280px);position:sticky;top:calc(var(--topfull) + 6px);z-index:8;
+.quiz .qimgbox{height:clamp(150px,25svh,280px);position:sticky;top:calc(var(--topfull) + 6px);z-index:8;
   box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .qprog{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:12px 0 10px}
 .qprog i{display:block;height:100%;width:0;background:var(--c2);transition:width .3s}
@@ -245,7 +245,6 @@ h1,h2,h3,p{margin:0}
   .quiz .qimgbox{grid-area:img;height:calc(100dvh - var(--topfull) - 40px);max-height:640px;top:calc(var(--topfull) + 14px)}
   grid-area:main}
   .quiz .qbar{grid-area:bar}
-  .crit{display:grid;grid-template-columns:1fr 1fr}
 }
 @media (max-width:359px){ html,body{font-size:16px} .opt{padding:0 .7em} }
 @media (prefers-reduced-motion:reduce){
@@ -253,3 +252,6 @@ h1,h2,h3,p{margin:0}
 }
 
 .quiz .qmain{padding-bottom:8px}
+
+.quiz .qimgbox canvas.v3d{touch-action:pan-y}
+.imgbox canvas.v3d{backface-visibility:hidden;transform:translateZ(0)}

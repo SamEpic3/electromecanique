@@ -62,14 +62,13 @@ function pageMenu(){
 /* ---------- CRITÈRES ---------- */
 function pageCriteres(){
   setTop("Critères d'identification");
-  const p=id=>{const f=fitById(id);return `<figure><img alt="" src="${img(f)}">${f.full(f.dims).replace(/^[^0-9]*/,"")}</figure>`;};
   view(`<h2>Les 4 critères</h2><p class="lead">Un raccord s'identifie toujours avec ces quatre éléments, dans cet ordre.</p>
   <div class="crit">
    <div class="card b1"><h3>1. Forme</h3><ul><li>Ce que fait le raccord</li><li>Té, coude 90° / 45°, manchon, union, mamelon, réduit, bouchon, capuchon, adaptateur…</li></ul></div>
    <div class="card b2"><h3>2. Dimensions</h3><ul><li>Diamètre <b>nominal</b></li><li>Si plusieurs diamètres différents : <b>les spécifier tous</b></li></ul></div>
    <div class="card b3"><h3>3. Type de connexion</h3><ul><li>NPT (fileté conique), cuivre soudé, SAE (évasé), compression, évasé inversé…</li><li>Peut être différent à chaque bout</li></ul></div>
    <div class="card b4"><h3>4. Mâle ou femelle</h3><ul><li><b>Mâle</b> : filet à l'extérieur, il entre dans l'autre pièce</li><li><b>Femelle</b> : filet à l'intérieur, il reçoit l'autre pièce</li><li>À spécifier <b>pour chaque connexion</b> (raccords de tube : côté NPT seulement)</li></ul>
-    <div class="pairimg">${p("mamcourt")}${p("manchon")}</div></div>
+</div>
   </div>`,"wide");
 }
 

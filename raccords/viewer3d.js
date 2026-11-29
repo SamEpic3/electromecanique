@@ -108,9 +108,13 @@ function cadrer(g, marge = 1.08) {
 function taille() {
   if (!boite) return;
   const w = boite.clientWidth, h = boite.clientHeight; if (!w || !h) return;
-  const neuf = Math.abs(camera.aspect - w / h) > 0.01;
+  // Ignore les micro-changements (barre d'adresse du téléphone qui apparaît/disparaît au défilement)
+  const cw = renderer.domElement.width / renderer.getPixelRatio(), ch = renderer.domElement.height / renderer.getPixelRatio();
+  if (Math.abs(cw - w) < 2 && Math.abs(ch - h) < 2) return;
+  const neuf = Math.abs(camera.aspect - w / h) > 0.08;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   if (neuf && actuel) cadrer(actuel);
+  renderer.render(scene, camera);   // redessine tout de suite : setSize vide le canvas (sinon scintillement)
   sale = true;
 }
 // On ne redessine que si quelque chose a changé (économise la pile sur téléphone).
